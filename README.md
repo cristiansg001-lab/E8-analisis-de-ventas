@@ -29,6 +29,7 @@ Equipo E8 · Análisis de Datos Intermedio · Estud-IA (Capa 2)
 | Fecha | Decisión | Por qué |
 |---|---|---|
 | 2026-12-03 | Homologar seis pares de denominaciones de loterías | Se identificaron cambios de nombre en la fuente, principalmente desde octubre de 2024. Se agruparon las denominaciones anteriores y posteriores para mantener la continuidad del indicador entre 2021 y 2025. Se conservan los nombres originales en staging y se deja documentada esta decisión metodológica. |
+| 2026-12-03 | Conservar un registro por cada id_fila mediante H1 | Cada ID es único y los controles confirmaron 3.173 llaves distintas y 3.173 filas conservadas. |
 
 | | | |
 
@@ -146,3 +147,19 @@ Se ejecutó nuevamente el indicador utilizando la tabla de hechos, con el period
 **Resultado:** los valores obtenidos desde la tabla de hechos coincidieron con los resultados de la consulta original `sql/indicador_1.sql` para las 15 loterías.
 
 La Lotería de Medellín mantiene el mayor valor de ventas acumulado, con **$787.822.569.000**.
+
+## Mi consulta en 3 respuestas (S6)
+
+**Consulta:** `sql/indicador_1.sql`
+
+**1. ¿Por qué los controles 02 y 03 deben dar el mismo resultado?**
+
+Deben dar el mismo resultado porque queremos conservar una sola fila por cada llave. En nuestro caso, cada `id_fila` es único, por eso tenemos 3.173 llaves y quedan 3.173 filas después de aplicar la regla H1.
+
+**2. ¿Qué pasaría si no aplicáramos la regla H1?**
+
+Podríamos contar registros repetidos más de una vez y aumentar artificialmente el valor de las ventas acumuladas. Por eso conservamos un registro por cada llave.
+
+**3. ¿Qué no podemos concluir con nuestro indicador?**
+
+No podemos afirmar que la Lotería de Medellín sea la más rentable, porque nuestro indicador solamente mide las ventas acumuladas y no tiene en cuenta los costos, gastos ni las ganancias de cada lotería.
