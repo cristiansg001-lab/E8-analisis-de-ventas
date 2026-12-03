@@ -27,7 +27,7 @@ Equipo E8 · Análisis de Datos Intermedio · Estud-IA (Capa 2)
 ## Bitácora de decisiones
 
 | Fecha | Decisión | Por qué |
-
+|---|---|---|
 | 2026-12-03 | Homologar seis pares de denominaciones de loterías | Se identificaron cambios de nombre en la fuente, principalmente desde octubre de 2024. Se agruparon las denominaciones anteriores y posteriores para mantener la continuidad del indicador entre 2021 y 2025. Se conservan los nombres originales en staging y se deja documentada esta decisión metodológica. |
 
 | | | |
@@ -126,3 +126,23 @@ Si quitáramos la regla T2, tendríamos la misma lotería registrada en diferent
 | 5 | Lotería del Valle | $328.781.356.000 |
 
 **Conclusión preliminar:** La Lotería de Medellín registró el mayor valor acumulado de ventas entre 2021 y 2025, con $787.822.569.000.
+
+## Parte 2. Tabla de hechos
+
+**Tabla creada:** `mart.fct_ventas_loterias`
+
+**Granularidad:** un registro por cada `id_fila` de la tabla staging.
+
+**Llave:** `id_fila`.
+
+**Regla H1:** conservar un registro por cada `id_fila`, utilizando `ROW_NUMBER()` para identificar los registros de cada llave.
+
+La tabla de hechos conserva el nombre original de la lotería (`loteria_original`) y agrega el nombre homologado (`loteria_homologada`), aplicando las seis equivalencias documentadas en la Parte 1.
+
+### Validación del indicador
+
+Se ejecutó nuevamente el indicador utilizando la tabla de hechos, con el periodo 2021–2025 y excluyendo los registros sin valor de ventas.
+
+**Resultado:** los valores obtenidos desde la tabla de hechos coincidieron con los resultados de la consulta original `sql/indicador_1.sql` para las 15 loterías.
+
+La Lotería de Medellín mantiene el mayor valor de ventas acumulado, con **$787.822.569.000**.
