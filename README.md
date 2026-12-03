@@ -27,7 +27,9 @@ Equipo E8 · Análisis de Datos Intermedio · Estud-IA (Capa 2)
 ## Bitácora de decisiones
 
 | Fecha | Decisión | Por qué |
-|---|---|---|
+
+| 2026-12-03 | Homologar seis pares de denominaciones de loterías | Se identificaron cambios de nombre en la fuente, principalmente desde octubre de 2024. Se agruparon las denominaciones anteriores y posteriores para mantener la continuidad del indicador entre 2021 y 2025. Se conservan los nombres originales en staging y se deja documentada esta decisión metodológica. |
+
 | | | |
 
 ## Reglas del repositorio
@@ -86,3 +88,41 @@ Usamos SAFE_CAST para convertir las ventas a números sin que la consulta falle 
 **3. ¿Qué pasaría si quitáramos la regla T2?**
 
 Si quitáramos la regla T2, tendríamos la misma lotería registrada en diferentes categorías debido a variaciones en su escritura, por ejemplo, con mayúsculas o espacios. Esto podría dividir la información y afectar los análisis, como las sumas y los promedios de ventas.
+
+
+## Mi indicador (S6)
+
+**Pregunta:** ¿Qué lotería tradicional registró el mayor valor de ventas acumulado en Colombia entre 2021 y 2025?
+
+**Indicador:** Suma de las ventas registradas por lotería, agrupadas por su nombre homologado, para el periodo 2021–2025.
+
+**Granularidad:** Una fila del staging representa un registro individual publicado por Coljuegos.
+
+**Llave:** `id_fila`.
+
+**H1:** Se conserva un registro por cada `id_fila`, ya que los 3.173 identificadores son únicos y no presentan valores nulos.
+
+**Homologación de nombres:** Se unificaron seis pares de denominaciones anteriores y posteriores para mantener la continuidad de los registros. Se conservaron los nombres originales en staging.
+
+**Advertencia metodológica:** La homologación es una decisión metodológica basada en los cambios observados en los nombres reportados por la fuente, principalmente desde octubre de 2024. Los resultados deben interpretarse teniendo en cuenta este criterio.
+
+### Controles
+
+| Control | Esperado | Resultado | ¿Cuadra? |
+|---|---:|---:|---|
+| Filas en staging | 3.173 | 3.173 | Sí |
+| Llaves distintas | 3.173 | 3.173 | Sí |
+| Filas con n_copia = 1 | 3.173 | 3.173 | Sí |
+| Filas que entran al indicador | 1.380 | 1.380 | Sí |
+
+### Resultado
+
+| Posición | Lotería | Ventas acumuladas |
+|---:|---|---:|
+| 1 | Lotería de Medellín | $787.822.569.000 |
+| 2 | Lotería de Boyacá | $699.079.520.000 |
+| 3 | Lotería de Bogotá | $435.736.897.000 |
+| 4 | Lotería Nacional de la Cruz Roja Colombiana | $342.529.889.500 |
+| 5 | Lotería del Valle | $328.781.356.000 |
+
+**Conclusión preliminar:** La Lotería de Medellín registró el mayor valor acumulado de ventas entre 2021 y 2025, con $787.822.569.000.
