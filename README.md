@@ -158,3 +158,40 @@ Se ejecutó nuevamente el indicador utilizando la tabla de hechos, con el period
 **Resultado:** los valores obtenidos desde la tabla de hechos coincidieron con los resultados de la consulta original `sql/indicador_1.sql` para las 15 loterías.
 
 La Lotería de Medellín mantiene el mayor valor de ventas acumulado, con **$787.822.569.000**.
+
+## Modelo (S7)
+
+### Dimensión de loterías
+
+Se creó la tabla `mart.dim_loteria`.
+
+- **Una fila representa:** una lotería homologada.
+- **Clave única:** `loteria_homologada`.
+- **Atributo:** `cantidad_nombres_originales`, que indica cuántos nombres originales fueron agrupados bajo una misma lotería.
+- **Regla:** se utiliza la homologación definida en S6 mediante las equivalencias de nombres identificadas en la fuente.
+
+La dimensión contiene 19 filas y 19 claves únicas. Se identificaron 6 loterías con dos nombres originales agrupados.
+
+### Controles del JOIN
+
+| Control | Valor obtenido | Valor esperado | ¿Es lo esperado? |
+|---|---:|---:|---|
+| Filas en el hecho | 3.173 | 3.173 | Sí |
+| Claves duplicadas en dimensión | 0 | 0 | Sí |
+| Filas del hecho sin dimensión | 0 | 0 | Sí |
+| Filas después del JOIN | 3.173 | 3.173 | Sí |
+| Ventas antes del JOIN | 19.591.117.810.500 | 19.591.117.810.500 | Sí |
+| Ventas después del JOIN | 19.591.117.810.500 | 19.591.117.810.500 | Sí |
+
+### Indicador desde el mart
+
+Se actualizó `sql/indicador_1_mart.sql` para calcular las ventas acumuladas entre 2021 y 2025 utilizando el hecho y la dimensión mediante un JOIN por `loteria_homologada`.
+
+El indicador incluye el atributo `cantidad_nombres_originales`.
+
+**El indicador desde el mart = el de la S6: Sí.**
+
+Los 15 grupos conservan los mismos valores de ventas y cantidades de registros obtenidos en S6. La Lotería de Medellín continúa ocupando el primer lugar con ventas acumuladas de $787.822.569.000.
+
+El JOIN no genera duplicación de filas ni altera los valores de ventas.
+
