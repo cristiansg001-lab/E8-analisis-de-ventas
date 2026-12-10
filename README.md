@@ -195,3 +195,35 @@ Los 15 grupos conservan los mismos valores de ventas y cantidades de registros o
 
 El JOIN no genera duplicación de filas ni altera los valores de ventas.
 
+
+## Mi conclusión (S8)
+
+**Población y periodo:**
+
+Registros de ventas de las loterías tradicionales reportados por Coljuegos en Colombia. Se analiza el periodo comprendido entre enero de 2021 y diciembre de 2025. Los cinco años cuentan con 12 meses registrados cada uno.
+
+**Unidad:** pesos colombianos corrientes (COP), sin ajuste por inflación.
+
+**Hallazgo 1 (`sql/hallazgo_1.sql`):**
+
+Entre 2021 y 2025, la Lotería de Medellín registró el mayor valor acumulado de ventas, con $787.822.569.000, frente a $699.079.520.000 de la Lotería de Boyacá. La diferencia fue de $88.743.049.000, equivalente a una ventaja del 12,69 % respecto a Boyacá.
+
+**Hallazgo 2 (`sql/hallazgo_2.sql`):**
+
+La Lotería de Medellín superó a la Lotería de Boyacá en ventas durante cada uno de los cinco años analizados. Su ventaja porcentual fue de 32,42 % en 2021, 16,31 % en 2022, 3,73 % en 2023, 10,98 % en 2024 y 8,19 % en 2025.
+
+**¿Cuánto confiar?**
+
+El indicador es un valor monetario acumulado calculado a partir de los registros publicados por Coljuegos. No es una estimación obtenida de una muestra aleatoria; por eso no aplicamos una prueba estadística de azar. La confianza depende de la calidad, cobertura y consistencia de los registros disponibles.
+
+Se verificó que los cinco años tuvieran 12 meses registrados, que las 3.173 llaves técnicas fueran únicas y que el JOIN entre la tabla de hechos y la dimensión no duplicara filas ni modificara las ventas.
+
+Sin embargo, se identificó una particularidad en julio de 2025: aparecen 496 registros para las 15 loterías, mientras que los demás meses de ese año tienen 15 registros cada uno. Los registros tienen identificadores únicos y valores de ventas distintos en casi todos los casos. Se conservaron porque no hay evidencia suficiente para considerarlos duplicados, pero es necesario investigar su significado.
+
+**Lo que no dice:**
+
+Los datos no permiten explicar por qué Medellín registró mayores ventas, determinar las causas de las diferencias entre loterías ni afirmar que el liderazgo se mantendrá en el futuro. Tampoco permiten comparar el crecimiento real del poder de venta sin ajustar los valores por inflación. La particularidad de julio de 2025 debe revisarse antes de tomar decisiones basadas exclusivamente en el acumulado.
+
+**Recomendación:**
+
+Para el analista del equipo del proyecto, se recomienda presentar a los responsables comerciales el liderazgo de la Lotería de Medellín y la comparación con Boyacá, porque Medellín obtuvo el mayor acumulado y mantuvo el primer lugar durante los cinco años. Antes de tomar decisiones comerciales, se debe verificar con Coljuegos la estructura de los registros de julio de 2025 y considerar el efecto de la inflación en las comparaciones monetarias.
