@@ -86,3 +86,16 @@ Usamos SAFE_CAST para convertir las ventas a números sin que la consulta falle 
 **3. ¿Qué pasaría si quitáramos la regla T2?**
 
 Si quitáramos la regla T2, tendríamos la misma lotería registrada en diferentes categorías debido a variaciones en su escritura, por ejemplo, con mayúsculas o espacios. Esto podría dividir la información y afectar los análisis, como las sumas y los promedios de ventas.
+
+## Mis controles (S7)
+
+| Control | Esperado | De dónde sale | Salió | Estado |
+|---|---:|---|---:|---|
+| Completitud: ventas nulas | 119 | En bruto existen 119 valores '-' | 119 | OK |
+| Unicidad: id_fila repetidos | 0 | Una fila por id_fila en la tabla de hechos S6 | 0 | OK |
+| Consistencia: filas bruto menos staging | 0 | Staging conserva las 3.173 filas de bruto | 0 | OK |
+| Oportunidad: meses desde el último periodo | ≤ 3 | Fuente con frecuencia trimestral | 6 | REVISAR |
+
+**Prueba de funcionamiento:** cambié temporalmente la llave `id_fila` por la columna `a_o` en el control de unicidad. El resultado fue de 3.158 registros repetidos y el estado cambió a `REVISAR`. Después restauré `id_fila` y el control volvió a `OK`.
+
+**Hallazgo:** la información llega hasta junio de 2026. Al 3 de diciembre de 2026 han transcurrido seis meses desde ese periodo, por lo que el control de oportunidad indica `REVISAR`.
